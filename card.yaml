@@ -1,0 +1,84 @@
+repo: Nason/census-acs5-database
+file: census_acs5.duckdb
+pretty_name: ACS 2020-2024 5-Year Detailed Tables — 12 tables, US/state/county/tract
+license: other
+license_name: us-government-public-domain
+license_link: https://www.census.gov/about/policies/citation.html
+tags: [census, acs, american-community-survey, demographics, income, poverty, education, employment, housing, rent, health-insurance, county, tract, duckdb, public-data]
+size_category: 10M<n<100M
+alias: db
+intro: |
+  Twelve Detailed Tables of the **2020-2024 American Community Survey 5-Year
+  estimates** (the current five-year edition, from the Census Bureau's
+  table-based Summary File) as one typed DuckDB database, for an explicitly
+  scoped geography frame: component-00 summary levels **010 (United States),
+  040 (52 states incl. DC and Puerto Rico), 050 (3,222 counties and county
+  equivalents) and 140 (85,382 census tracts)** — 88,657 geography keys.
+
+  The tables: B01001 sex by age, B01003 total population, B03002 Hispanic or
+  Latino origin by race, B15003 educational attainment (25+), B17001 poverty
+  status, B19013 median household income, B19301 per capita income, B23025
+  employment status (16+), B25003 tenure, B25064 median gross rent, B25070
+  gross rent as a percentage of household income, B27001 health insurance
+  coverage — 236 variables in all.
+
+  * `estimates` — one row per geography key x variable (exactly
+    236 x 88,657 = 20,923,052 rows): estimate + **published 90% margin of
+    error**, with ACS jam values preserved distinctly (NULL + verbatim code +
+    annotation + status, per `sentinel_codes`; nonpublication is never zero).
+    Geography keys absent from a table's published file are materialized with
+    status `geo_absent_from_source_file` (B19301 lacks exactly 56 tracts) so
+    the frame is never shrunk by joins.
+  * `geographies` — the full frame with the complete published GEO_ID as key
+    and padded FIPS parts derived only at the levels where they exist;
+    county kinds (parishes, boroughs, census areas, municipios, Connecticut
+    planning regions, independent cities) are classified.
+  * `variables` / `acs_tables` — the published table-shell dictionary
+    (verbatim labels, hierarchical label paths, universes, units) and
+    per-table coverage accounting.
+  * `v_estimates_labeled` — the long table joined to its dictionary;
+    `v_county_profile` — one row per county with documented derived
+    indicators (age 65+, poverty, education, labor force, unemployment,
+    renter share, rent burden >=30%, uninsured) and ACS-handbook derived MOEs.
+quick_start_sql: |
+  -- Counties with the highest share of rent-burdened households
+  SELECT county_name, rent_burden_30plus_pct, rent_burden_30plus_pct_moe,
+         median_gross_rent, population
+  FROM db.v_county_profile
+  WHERE rent_burden_denominator >= 1000
+  ORDER BY rent_burden_30plus_pct DESC LIMIT 10;
+footer: |
+  **Period semantics.** All values are 2020-2024 five-year period estimates —
+  pooled over 60 months of samples, not a 2024 point-in-time count. Dollar
+  figures (B19013, B19301, B25064) are in 2024 inflation-adjusted dollars.
+  Margins of error are the published **90%** MOEs. Medians are never averaged
+  here and their MOEs are never summed.
+
+  **National universe.** The United States row (summary level 010) excludes
+  Puerto Rico; Puerto Rico appears at 040/050/140 (data collected by the
+  Puerto Rico Community Survey). The build verifies US B01003 equals the sum
+  of the 51 state-level rows excluding PR.
+
+  **Sentinels are preserved, never repaired**: `-666666666` (not computed),
+  `-999999999` (insufficient sample), `-888888888` (not applicable),
+  `-222222222`/`-333333333`/`-555555555` (MOE not computed / open-ended
+  median / controlled estimate) are stored as NULL + verbatim code + status.
+  A controlled estimate's missing MOE is a documented property, not zero.
+
+  **Scope.** This is an explicitly scoped product (scope frozen 2026-12-22):
+  these 12 tables and 4 summary levels only. It is not the complete ACS
+  release; block groups, places, metro areas and the other ~1,186 Detailed
+  Tables are out of scope. The 2021-2025 five-year edition is announced for
+  January 2027.
+
+  Sources: table-based Summary File data and documentation under
+  https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/
+  (retrieved 2026-12-23 UTC, pinned by SHA-256 in `sources` and the release
+  manifest); variable shells and geography file of the same release; control
+  cells verified against api.census.gov/data/2024/acs/acs5.
+
+  License: U.S. Census Bureau public-use aggregate data (U.S. government
+  work, public domain). **Cite the U.S. Census Bureau** per
+  https://www.census.gov/about/policies/citation.html. Build pipeline, QA
+  gates and documentation:
+  https://github.com/ian-nason/census-acs5-database

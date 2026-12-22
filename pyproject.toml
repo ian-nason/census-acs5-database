@@ -1,0 +1,14 @@
+[project]
+name = "census-acs5-database"
+version = "1.0.0"
+description = "ACS 2020-2024 5-Year Detailed Tables (explicit 12-table scope) as one DuckDB database"
+requires-python = ">=3.11"
+dependencies = [
+    # duckdb is pinned to the released client version so the artifact's
+    # storage format is readable by the shipped python/R clients (1.5.5).
+    "duckdb==1.5.5",
+    "datapond-build @ git+https://github.com/datapond-db/datapond-build@v0.1.6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
