@@ -1,0 +1,238 @@
+{
+  "attach_file": "census_acs5.duckdb",
+  "build": {
+    "built_at": "2026-12-23T09:29:03Z",
+    "command": "python build_database.py download && python build_database.py build",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "3c88c32491e83331fb7a56c9c96b923ea64c865e"
+  },
+  "coverage": {
+    "data_date_range": "2020..2024"
+  },
+  "dataset_id": "census-acs5",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 256126976,
+      "name": "census_acs5.duckdb",
+      "role": "database",
+      "sha256": "1921b46165a774cdd642b03eec445819a350fcf52b4babaf0b1b989cfd31ade6"
+    },
+    {
+      "bytes": 6805,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "449ef258f88f8b12ba9974f2bcf1e6131b96f58a063815f485a566a5e3eee9f9"
+    }
+  ],
+  "hf_repo": "Nason/census-acs5-database",
+  "manifest_version": 1,
+  "publication": {
+    "command": "/home/inason/datapond-maintenance/census-acs5-database/.venv/lib/python3.12/site-packages/datapond_build/publish.py --db data/census_acs5.duckdb --dictionary DICTIONARY.md --dataset-id census-acs5 --source-manifest sources.json --build-receipt evidence/build-receipt.json --data-date-range 2020..2024 --manifest-out evidence/release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "330649f47925a5c1d7853491dbe5670464cbf875",
+    "published_at": "2026-12-23T14:32:02Z"
+  },
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.census.gov/about/policies/citation.html",
+    "license_name": "us-government-public-domain"
+  },
+  "schema": {
+    "table_rows": {
+      "acs_tables": 12,
+      "estimates": 20923052,
+      "geographies": 88657,
+      "sentinel_codes": 8,
+      "sources": 16,
+      "variables": 236
+    },
+    "tables": 6,
+    "total_rows": 21011981
+  },
+  "sources": {
+    "dataset_id": "census-acs5",
+    "files": {
+      "api_groups": {
+        "bytes": 354351,
+        "http_last_modified": null,
+        "local": "acs5_2024_groups.json",
+        "retrieved_utc": "2026-12-22T23:39:11Z",
+        "role": "documentation",
+        "sha256": "828ff683891b3e596848d34b59d6c233d02e92aeab706de1a0ed257e8510fccd",
+        "url": "https://api.census.gov/data/2024/acs/acs5/groups.json"
+      },
+      "b01001": {
+        "bytes": 200356282,
+        "http_last_modified": "Thu, 29 Jan 2026 12:30:41 GMT",
+        "local": "acsdt5y2024-b01001.dat",
+        "retrieved_utc": "2026-12-23T01:46:24Z",
+        "role": "data",
+        "sha256": "1637b18a96881b81e050df1cd3d5ac38a33208b9b69b40e1dbeb3c4e13718f0e",
+        "table_id": "B01001",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat"
+      },
+      "b01003": {
+        "bytes": 18313708,
+        "http_last_modified": "Thu, 29 Jan 2026 12:31:45 GMT",
+        "local": "acsdt5y2024-b01003.dat",
+        "retrieved_utc": "2026-12-23T01:54:44Z",
+        "role": "data",
+        "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90",
+        "table_id": "B01003",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat"
+      },
+      "b03002": {
+        "bytes": 83256772,
+        "http_last_modified": "Thu, 29 Jan 2026 12:32:30 GMT",
+        "local": "acsdt5y2024-b03002.dat",
+        "retrieved_utc": "2026-12-23T02:06:17Z",
+        "role": "data",
+        "sha256": "ef1a9310905393bf477820de8edb2935c1e9bdb356be65b5ee5fb6fceda911c1",
+        "table_id": "B03002",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b03002.dat"
+      },
+      "b15003": {
+        "bytes": 92292840,
+        "http_last_modified": "Thu, 29 Jan 2026 12:48:58 GMT",
+        "local": "acsdt5y2024-b15003.dat",
+        "retrieved_utc": "2026-12-23T02:32:52Z",
+        "role": "data",
+        "sha256": "d0c8609e958022459215c8a31d7452ef7528ee8dd70fbb6f9a99de0f491f42d7",
+        "table_id": "B15003",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15003.dat"
+      },
+      "b17001": {
+        "bytes": 118607125,
+        "http_last_modified": "Thu, 29 Jan 2026 12:50:38 GMT",
+        "local": "acsdt5y2024-b17001.dat",
+        "retrieved_utc": "2026-12-23T02:56:11Z",
+        "role": "data",
+        "sha256": "707adda8aaff136382f4fe0858617d09062da48b1a3d2ab2e9a1047def09b531",
+        "table_id": "B17001",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat"
+      },
+      "b19013": {
+        "bytes": 17917916,
+        "http_last_modified": "Thu, 29 Jan 2026 12:57:38 GMT",
+        "local": "acsdt5y2024-b19013.dat",
+        "retrieved_utc": "2026-12-23T03:18:17Z",
+        "role": "data",
+        "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+        "table_id": "B19013",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat"
+      },
+      "b19301": {
+        "bytes": 17123907,
+        "http_last_modified": "Thu, 29 Jan 2026 13:00:49 GMT",
+        "local": "acsdt5y2024-b19301.dat",
+        "retrieved_utc": "2026-12-23T03:41:38Z",
+        "role": "data",
+        "sha256": "9fc107e98fee7fa49bb8314560205569184fad65fb64b80adb5c5bdd83ccc409",
+        "table_id": "B19301",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19301.dat"
+      },
+      "b23025": {
+        "bytes": 39968046,
+        "http_last_modified": "Thu, 29 Jan 2026 13:06:50 GMT",
+        "local": "acsdt5y2024-b23025.dat",
+        "retrieved_utc": "2026-12-23T04:13:46Z",
+        "role": "data",
+        "sha256": "264a5bd9367c5f58d9773fa4966fa94fe1e02f9c7106bc2ab39168d6de7c3e4a",
+        "table_id": "B23025",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat"
+      },
+      "b25003": {
+        "bytes": 26901770,
+        "http_last_modified": "Thu, 29 Jan 2026 13:08:51 GMT",
+        "local": "acsdt5y2024-b25003.dat",
+        "retrieved_utc": "2026-12-23T04:43:27Z",
+        "role": "data",
+        "sha256": "68e963e1ed60fcf6b0658579cefc6498b7a9eb780b9f3e87fd1b9775c4d4ac6c",
+        "table_id": "B25003",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat"
+      },
+      "b25064": {
+        "bytes": 17272062,
+        "http_last_modified": "Thu, 29 Jan 2026 13:13:09 GMT",
+        "local": "acsdt5y2024-b25064.dat",
+        "retrieved_utc": "2026-12-23T05:06:06Z",
+        "role": "data",
+        "sha256": "b36e6dc1fcef36b8b307d31b37517b64c80d8b9c70d48c9b1894242860f42eb0",
+        "table_id": "B25064",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat"
+      },
+      "b25070": {
+        "bytes": 46466758,
+        "http_last_modified": "Thu, 29 Jan 2026 13:13:25 GMT",
+        "local": "acsdt5y2024-b25070.dat",
+        "retrieved_utc": "2026-12-23T05:37:44Z",
+        "role": "data",
+        "sha256": "862ccc17d913305d11e6f802ce4518d76b30585ea0b05b251cd8cf21f8661386",
+        "table_id": "B25070",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25070.dat"
+      },
+      "b27001": {
+        "bytes": 119572124,
+        "http_last_modified": "Thu, 29 Jan 2026 13:18:59 GMT",
+        "local": "acsdt5y2024-b27001.dat",
+        "retrieved_utc": "2026-12-23T06:14:57Z",
+        "role": "data",
+        "sha256": "af9b1cad8178ebc85fa96a32b615a3f7a5f98ead7afabc68922614c68eb976ad",
+        "table_id": "B27001",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b27001.dat"
+      },
+      "geos": {
+        "bytes": 90707242,
+        "http_last_modified": "Thu, 22 Jan 2026 12:15:04 GMT",
+        "local": "Geos20245YR.txt",
+        "retrieved_utc": "2026-12-23T01:08:46Z",
+        "role": "geography",
+        "sha256": "b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt"
+      },
+      "sf_readme": {
+        "bytes": 279,
+        "http_last_modified": "Thu, 22 Jan 2026 12:15:04 GMT",
+        "local": "SF_README.txt",
+        "retrieved_utc": "2026-12-22T23:39:11Z",
+        "role": "documentation",
+        "sha256": "9ed1d170ab67a7f1038e07116b866f1ad670d682042cb7456ce6f0f2612485d8",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/README.txt"
+      },
+      "shells": {
+        "bytes": 5622840,
+        "http_last_modified": "Thu, 22 Jan 2026 12:15:03 GMT",
+        "local": "ACS20245YR_Table_Shells.txt",
+        "retrieved_utc": "2026-12-22T23:39:10Z",
+        "role": "documentation",
+        "sha256": "5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d",
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt"
+      }
+    },
+    "notes": [
+      "Explicitly scoped NEW product (scope frozen 2026-12-22): 12 Detailed",
+      "Tables x component-00 summary levels 010/040/050/140. Not a",
+      "reconstruction of any earlier ACS artifact."
+    ],
+    "pinned_utc": "2026-12-23T06:15:05Z",
+    "release": "ACS 2020-2024 5-Year Detailed Tables (table-based Summary File, 2024 vintage)"
+  },
+  "verified": {
+    "data_revision": "c995907f62b946b2c19f570aec5edcfa17e0e861",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "census_acs5.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "51ada103fd8ea080c18f02868df1f1b33d3f9f7c",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/census-acs5-database/resolve/51ada103fd8ea080c18f02868df1f1b33d3f9f7c/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/census-acs5-database/resolve/51ada103fd8ea080c18f02868df1f1b33d3f9f7c/README.md",
+      "census_acs5.duckdb": "https://huggingface.co/datasets/Nason/census-acs5-database/resolve/51ada103fd8ea080c18f02868df1f1b33d3f9f7c/census_acs5.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/census-acs5-database/resolve/51ada103fd8ea080c18f02868df1f1b33d3f9f7c/release-manifest.json"
+    },
+    "verified_at": "2026-12-23T14:32:26Z"
+  }
+}
