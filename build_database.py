@@ -357,7 +357,7 @@ def est_exprs(col: str) -> tuple[str, str, str, str]:
     """SQL expressions (value, code, annotation, status) for an estimate cell."""
     jams = ", ".join(q(j) for j in JAM_EST)
     val = (f"CASE WHEN {col} IS NULL OR {col} = '' OR {col} IN ({jams}) THEN NULL "
-           f"ELSE CAST({col} AS DOUBLE) END")
+           f"ELSE TRY_CAST({col} AS DOUBLE) END")
     code = f"CASE WHEN {col} IS NULL OR {col} = '' OR {col} IN ({jams}) THEN COALESCE({col}, '') END"
     ann_cases = " ".join(f"WHEN {col} = {q(j)} THEN {q(a)}" for j, (a, _s) in JAM_EST.items())
     ann = f"CASE {ann_cases} WHEN {col} IS NULL OR {col} = '' THEN 'null' END"
@@ -369,7 +369,7 @@ def est_exprs(col: str) -> tuple[str, str, str, str]:
 def moe_exprs(col: str) -> tuple[str, str, str, str]:
     jams = ", ".join(q(j) for j in JAM_MOE)
     val = (f"CASE WHEN {col} IS NULL OR {col} = '' OR {col} IN ({jams}) THEN NULL "
-           f"ELSE CAST({col} AS DOUBLE) END")
+           f"ELSE TRY_CAST({col} AS DOUBLE) END")
     code = f"CASE WHEN {col} IS NULL OR {col} = '' OR {col} IN ({jams}) THEN COALESCE({col}, '') END"
     ann_cases = " ".join(f"WHEN {col} = {q(j)} THEN {q(a)}" for j, (a, _s) in JAM_MOE.items())
     ann = f"CASE {ann_cases} WHEN {col} IS NULL OR {col} = '' THEN 'null' END"
@@ -446,10 +446,16 @@ def build(workdir: Path, out: Path, evidence_dir: Path) -> int:
 
     # ---- geography frame (GATE B) ---------------------------------------------
     geos_path = workdir / "Geos20245YR.txt"
+    try:
+        geos_path.read_text(encoding="utf-8")
+        geo_enc = "utf-8"
+    except UnicodeDecodeError:
+        geo_enc = "latin-1"
+    validation["geo_file_encoding"] = geo_enc
     con.execute(f"""
         CREATE TEMP TABLE geo_all AS
         SELECT * FROM read_csv({q(str(geos_path))}, delim='|', header=true, quote='',
-                               all_varchar=true)""")
+                               all_varchar=true, encoding={q(geo_enc)})""")
     n_geo_all = con.execute("SELECT COUNT(*) FROM geo_all").fetchone()[0]
     sl = ", ".join(q(s) for s in SUMLEVELS)
     con.execute(f"""
@@ -923,12 +929,15 @@ SPOT_GEOS = [
 
 def cmd_spot_check(db: Path, evidence_dir: Path) -> int:
     """Compare every cell of each table at seven control geographies against
-    data.census.gov (the Bureau's own published values, fetched keyless)."""
+    data.census.gov (the Bureau's own published values, fetched keyless).
+    A 403 is recorded per request and the run continues: this build never
+    changes client identification to get around an access refusal."""
     import duckdb
     con = duckdb.connect(str(db), read_only=True)
     results = []
     summary = []
     bad = 0
+    blocked = 0
     total = 0
     for t in sorted(TABLES):
         for geo_id in SPOT_GEOS:
@@ -937,12 +946,10 @@ def cmd_spot_check(db: Path, evidence_dir: Path) -> int:
                 with urllib.request.urlopen(url, timeout=90) as resp:
                     payload = json.loads(resp.read().decode())
             except urllib.error.HTTPError as e:
-                if e.code == 403:
-                    print(f"STOP: 403 from {url}", file=sys.stderr)
-                    return 3
                 results.append({"table": t, "geo": geo_id, "url": url,
-                                "error": f"HTTP {e.code}"})
-                bad += 1
+                                "error": f"HTTP {e.code}",
+                                "blocked": e.code in (403, 302)})
+                blocked += e.code in (403, 302)
                 continue
             data = payload["response"]["data"]
             header, row = data[0], data[1]
@@ -979,17 +986,74 @@ def cmd_spot_check(db: Path, evidence_dir: Path) -> int:
             summary.append({"table": t, "geo": geo_id,
                             "cells_compared": 2 * len(ours), "mismatches": geo_bad})
             time.sleep(0.5)
+    # ------- internal aggregation-identity controls (no network needed) -------
+    # For additive count tables, the published release is internally controlled:
+    # tract rows sum to their county, county rows to their state, and state
+    # rows excluding Puerto Rico to the national row. Medians are excluded
+    # (never aggregated). Mismatches are recorded, never repaired.
+    additive = [t for t in sorted(TABLES) if t not in ("B19013", "B19301", "B25064")]
+    agg = {}
+    for t in additive:
+        v1 = f"{t}_001"
+        us_eq, st_bad, cty_bad, cty_n = con.execute("""
+            WITH e AS (SELECT g.sumlevel, g.state_fips, g.county_geoid, e.estimate
+                       FROM estimates e JOIN geographies g USING (geo_id)
+                       WHERE e.variable = ?),
+            us AS (SELECT (SELECT estimate FROM e WHERE sumlevel='010') =
+                          (SELECT SUM(estimate) FROM e WHERE sumlevel='040'
+                            AND state_fips != '72') AS ok),
+            st AS (SELECT COUNT(*) AS bad FROM (
+                     SELECT s.state_fips FROM
+                       (SELECT state_fips, estimate FROM e WHERE sumlevel='040') s
+                     JOIN (SELECT state_fips, SUM(estimate) AS tot FROM e
+                           WHERE sumlevel='050' GROUP BY 1) c USING (state_fips)
+                     WHERE s.estimate != c.tot)),
+            ct AS (SELECT COUNT(CASE WHEN c.estimate != t.tot THEN 1 END) AS bad,
+                          COUNT(*) AS n FROM
+                     (SELECT county_geoid, estimate FROM e WHERE sumlevel='050') c
+                   JOIN (SELECT county_geoid, SUM(estimate) AS tot FROM e
+                         WHERE sumlevel='140' GROUP BY 1) t USING (county_geoid))
+            SELECT us.ok, st.bad, ct.bad, ct.n FROM us, st, ct""", [v1]).fetchone()
+        agg[t] = {"variable": v1, "us_equals_states_excl_pr": bool(us_eq),
+                  "states_not_equal_county_sum": st_bad,
+                  "counties_not_equal_tract_sum": cty_bad,
+                  "counties_with_tracts": cty_n}
+        print(f"aggregation {t} {v1}: US ok={us_eq}, state mismatches {st_bad}, "
+              f"county-vs-tract mismatches {cty_bad}/{cty_n}")
+
+    # pre-captured external control (data.census.gov response retrieved
+    # 2026-12-22 UTC with an ordinary curl probe before the build):
+    db_us_pop = con.execute(
+        "SELECT estimate, moe_code FROM estimates WHERE geo_id='0100000US' "
+        "AND variable='B01003_001'").fetchone()
+    precaptured = {
+        "source": f"{CONTROL_BASE}?id=ACSDT5Y2024.B01003&g=0100000US",
+        "retrieved_utc": "2026-12-22T23:59Z (pre-build probe)",
+        "control": {"B01003_001E": "334922499", "B01003_001M": "-555555555",
+                    "B01003_001MA": "*****"},
+        "db": {"estimate": db_us_pop[0], "moe_code": db_us_pop[1]},
+        "match": db_us_pop[0] == 334922499.0 and db_us_pop[1] == "-555555555"}
+
     out = {"checked_utc": utcnow(), "control_source": CONTROL_BASE,
            "note": "every estimate and MOE cell of each table compared at seven "
                    "control geographies (US / CA / PR / Cook IL / CT planning region / "
-                   "PR municipio / an AL tract) against data.census.gov",
-           "cells_compared": total, "mismatches": bad,
-           "per_request": summary, "mismatch_detail": results}
+                   "PR municipio / an AL tract) against data.census.gov; requests the "
+                   "server refuses are recorded as blocked, never retried with a "
+                   "different client identity",
+           "cells_compared": total, "mismatches": bad, "blocked_requests": blocked,
+           "per_request": summary, "mismatch_detail": results,
+           "aggregation_identity_controls": agg,
+           "precaptured_external_control": precaptured}
     evidence_dir.mkdir(parents=True, exist_ok=True)
     (evidence_dir / "control-checks.json").write_text(json.dumps(out, indent=2) + "\n")
-    print(f"spot-check: {total - bad}/{total} cell comparisons match; mismatches {bad}")
+    agg_bad = sum(r["states_not_equal_county_sum"] + r["counties_not_equal_tract_sum"]
+                  for r in agg.values()) + sum(not r["us_equals_states_excl_pr"]
+                                               for r in agg.values())
+    print(f"spot-check: external {total - bad}/{total} cells match ({blocked} requests "
+          f"blocked); aggregation-identity mismatches {agg_bad}; "
+          f"pre-captured US control match={precaptured['match']}")
     con.close()
-    return 1 if bad else 0
+    return 1 if (bad or agg_bad or not precaptured["match"]) else 0
 
 
 def main(argv: list[str] | None = None) -> int:

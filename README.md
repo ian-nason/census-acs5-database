@@ -73,8 +73,30 @@ python3 -m pytest tests/ -q
 Gates (hard-fail): source identity (SHA-256), geography frame counts
 (1/52/3,222/85,382), header-vs-shells structure per table, exact row
 accounting (20,923,052), documented-sentinel discipline (value XOR code),
-national-universe reconciliation, derived-view integrity, and independent
-control cells per table at every summary level against the Census API.
+national-universe reconciliation, derived-view integrity, and aggregation
+identities (tract->county->state->US) for every additive table. `spot-check`
+also attempts cell-level comparison against data.census.gov at seven control
+geographies; a request the server refuses is recorded as blocked, never
+retried with a different client identity (at build time data.census.gov
+refused this builder's client, so the external record is one pre-captured
+US control cell plus the blocked-request log in
+`evidence/control-checks.json`).
+
+## Source anomalies (documented, not repaired)
+
+* **Suffolk County, NY tract omission.** The release's own geography file
+  (Geos20245YR.txt) lists 371 census tracts for Suffolk County, NY (36103),
+  while the Bureau's 2024 national gazetteer lists 385; the 14 missing
+  GEO_IDs are recorded in `evidence/suffolk-tract-anomaly.json`. In every
+  table, Suffolk County tract estimates therefore sum to less than the
+  published county row (B01003: 1,452,567 vs 1,530,146). Every other county
+  reconciles exactly (verified for the total variable of all nine additive
+  tables: 3,221/3,222 counties exact, states exact, US exact). The frame here
+  is the published summary-file geography, verbatim.
+* **56 tracts without B19301.** The per-capita-income file omits 56 tracts
+  (across 44 counties, mostly 98xx special-use tracts: airports, prisons,
+  parks). They are materialized with status `geo_absent_from_source_file` —
+  absent-from-source, not zero and not suppression.
 
 ## Source freshness
 

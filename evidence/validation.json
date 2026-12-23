@@ -1,0 +1,184 @@
+{
+  "built_at": "2026-12-23T09:28:14Z",
+  "dataset_id": "census-acs5",
+  "release": "ACS 2020-2024 5-Year Detailed Tables (table-based Summary File, 2024 vintage)",
+  "gates": {
+    "A_source_identity": {
+      "files": 16,
+      "ok": true
+    },
+    "B_geography_frame": {
+      "geo_file_rows": 616690,
+      "frame_counts": {
+        "010": 1,
+        "040": 52,
+        "050": 3222,
+        "140": 85382
+      },
+      "distinct_total": 88657,
+      "ok": true
+    },
+    "D_row_accounting": {
+      "estimates_rows": 20923052,
+      "want": 20923052,
+      "duplicates": 0
+    },
+    "E_sentinels": {
+      "xor_violations": 0
+    },
+    "F_national_universe": {
+      "us_010_B01003": 334922499.0,
+      "sum_states_incl_pr": 338156808.0,
+      "sum_states_excl_pr": 334922499.0,
+      "us_equals_states_excl_pr": true,
+      "us_equals_states_incl_pr": false
+    },
+    "G_county_profile": {
+      "rows": 3222,
+      "out_of_range": 0,
+      "null_counts": {
+        "pct_age_65_plus": 0,
+        "poverty_rate_pct": 0,
+        "pct_bachelors_or_higher": 0,
+        "labor_force_participation_pct": 0,
+        "unemployment_rate_pct": 0,
+        "renter_share_pct": 0,
+        "rent_burden_30plus_pct": 0,
+        "uninsured_pct": 0,
+        "median_household_income": 1,
+        "per_capita_income": 0,
+        "median_gross_rent": 7,
+        "population": 0
+      }
+    }
+  },
+  "per_table": {
+    "B01001": {
+      "dat_rows_total": 616690,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 49
+    },
+    "B01003": {
+      "dat_rows_total": 616690,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 1
+    },
+    "B03002": {
+      "dat_rows_total": 543579,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 21
+    },
+    "B15003": {
+      "dat_rows_total": 543579,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 25
+    },
+    "B17001": {
+      "dat_rows_total": 299181,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 59
+    },
+    "B19013": {
+      "dat_rows_total": 543579,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 1
+    },
+    "B19301": {
+      "dat_rows_total": 540585,
+      "frame_keys_present": 88601,
+      "frame_keys_missing": 56,
+      "missing_by_sumlevel": {
+        "140": 56
+      },
+      "variables": 1
+    },
+    "B23025": {
+      "dat_rows_total": 543579,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 7
+    },
+    "B25003": {
+      "dat_rows_total": 616690,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 3
+    },
+    "B25064": {
+      "dat_rows_total": 543579,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 1
+    },
+    "B25070": {
+      "dat_rows_total": 543579,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 11
+    },
+    "B27001": {
+      "dat_rows_total": 299181,
+      "frame_keys_present": 88657,
+      "frame_keys_missing": 0,
+      "missing_by_sumlevel": {},
+      "variables": 57
+    }
+  },
+  "failures": [],
+  "geo_file_encoding": "utf-8",
+  "county_kind_distribution": {
+    "county": 2999,
+    "municipio": 78,
+    "parish": 64,
+    "independent_city": 41,
+    "borough": 13,
+    "census_area": 11,
+    "planning_region": 9,
+    "city_and_borough": 4,
+    "municipality": 2,
+    "federal_district": 1
+  },
+  "status_distribution": [
+    [
+      "published",
+      "published",
+      20896466
+    ],
+    [
+      "published",
+      "controlled_estimate",
+      16912
+    ],
+    [
+      "not_computed",
+      "moe_not_computed",
+      7663
+    ],
+    [
+      "published",
+      "moe_median_open_ended",
+      1955
+    ],
+    [
+      "geo_absent_from_source_file",
+      "geo_absent_from_source_file",
+      56
+    ]
+  ]
+}

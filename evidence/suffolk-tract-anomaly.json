@@ -1,0 +1,22 @@
+{
+ "gazetteer_url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_tracts_36.txt",
+ "suffolk_gazetteer_tracts": 385,
+ "suffolk_summary_file_tracts": 371,
+ "missing_geoids": [
+  "36103122406",
+  "36103122501",
+  "36103145601",
+  "36103145602",
+  "36103145603",
+  "36103145604",
+  "36103145605",
+  "36103145702",
+  "36103146001",
+  "36103146105",
+  "36103146106",
+  "36103146201",
+  "36103146204",
+  "36103201200"
+ ],
+ "extra_in_summary_file": []
+}

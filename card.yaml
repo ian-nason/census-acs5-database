@@ -65,6 +65,14 @@ footer: |
   median / controlled estimate) are stored as NULL + verbatim code + status.
   A controlled estimate's missing MOE is a documented property, not zero.
 
+  **Source anomalies are documented, never repaired.** The release's own
+  geography file lists 371 census tracts for Suffolk County, NY against 385
+  in the Bureau's 2024 gazetteer, so Suffolk tract estimates sum below the
+  published county row in every table; all other counties reconcile exactly
+  (tract->county->state->US verified for the total variable of every
+  additive table). The per-capita-income table (B19301) omits 56 tracts
+  (mostly 98xx special-use tracts), stored as absent-from-source.
+
   **Scope.** This is an explicitly scoped product (scope frozen 2026-12-22):
   these 12 tables and 4 summary levels only. It is not the complete ACS
   release; block groups, places, metro areas and the other ~1,186 Detailed
@@ -74,8 +82,10 @@ footer: |
   Sources: table-based Summary File data and documentation under
   https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/
   (retrieved 2026-12-23 UTC, pinned by SHA-256 in `sources` and the release
-  manifest); variable shells and geography file of the same release; control
-  cells verified against api.census.gov/data/2024/acs/acs5.
+  manifest); variable shells and geography file of the same release.
+  Validation: tract->county->state->US aggregation identities verified for
+  every additive table (3,221/3,222 counties exact; the one exception is the
+  Suffolk County geography omission above).
 
   License: U.S. Census Bureau public-use aggregate data (U.S. government
   work, public domain). **Cite the U.S. Census Bureau** per

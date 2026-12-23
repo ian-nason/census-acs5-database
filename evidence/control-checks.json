@@ -1,0 +1,678 @@
+{
+  "checked_utc": "2026-12-23T09:32:26Z",
+  "control_source": "https://data.census.gov/api/access/data/table",
+  "note": "every estimate and MOE cell of each table compared at seven control geographies (US / CA / PR / Cook IL / CT planning region / PR municipio / an AL tract) against data.census.gov; requests the server refuses are recorded as blocked, never retried with a different client identity",
+  "cells_compared": 0,
+  "mismatches": 0,
+  "blocked_requests": 84,
+  "per_request": [],
+  "mismatch_detail": [
+    {
+      "table": "B01001",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01001&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01001",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01001&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01001",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01001&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01001",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01001&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01001",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01001&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01001",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01001&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01001",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01001&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01003",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01003&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01003",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01003&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01003",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01003&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01003",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01003&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01003",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01003&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01003",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01003&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B01003",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01003&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B03002",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B03002&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B03002",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B03002&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B03002",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B03002&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B03002",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B03002&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B03002",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B03002&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B03002",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B03002&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B03002",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B03002&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B15003",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B15003&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B15003",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B15003&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B15003",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B15003&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B15003",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B15003&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B15003",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B15003&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B15003",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B15003&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B15003",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B15003&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B17001",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B17001&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B17001",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B17001&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B17001",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B17001&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B17001",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B17001&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B17001",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B17001&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B17001",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B17001&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B17001",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B17001&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19013",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19013&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19013",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19013&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19013",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19013&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19013",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19013&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19013",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19013&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19013",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19013&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19013",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19013&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19301",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19301&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19301",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19301&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19301",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19301&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19301",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19301&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19301",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19301&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19301",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19301&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B19301",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19301&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B23025",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B23025&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B23025",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B23025&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B23025",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B23025&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B23025",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B23025&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B23025",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B23025&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B23025",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B23025&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B23025",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B23025&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25003",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25003&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25003",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25003&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25003",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25003&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25003",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25003&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25003",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25003&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25003",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25003&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25003",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25003&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25064",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25064&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25064",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25064&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25064",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25064&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25064",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25064&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25064",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25064&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25064",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25064&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25064",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25064&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25070",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25070&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25070",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25070&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25070",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25070&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25070",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25070&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25070",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25070&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25070",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25070&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B25070",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B25070&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B27001",
+      "geo": "0100000US",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B27001&g=0100000US",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B27001",
+      "geo": "0400000US06",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B27001&g=0400000US06",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B27001",
+      "geo": "0400000US72",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B27001&g=0400000US72",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B27001",
+      "geo": "0500000US17031",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B27001&g=0500000US17031",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B27001",
+      "geo": "0500000US09110",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B27001&g=0500000US09110",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B27001",
+      "geo": "0500000US72127",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B27001&g=0500000US72127",
+      "error": "HTTP 403",
+      "blocked": true
+    },
+    {
+      "table": "B27001",
+      "geo": "1400000US01001020100",
+      "url": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B27001&g=1400000US01001020100",
+      "error": "HTTP 403",
+      "blocked": true
+    }
+  ],
+  "aggregation_identity_controls": {
+    "B01001": {
+      "variable": "B01001_001",
+      "us_equals_states_excl_pr": true,
+      "states_not_equal_county_sum": 0,
+      "counties_not_equal_tract_sum": 1,
+      "counties_with_tracts": 3222
+    },
+    "B01003": {
+      "variable": "B01003_001",
+      "us_equals_states_excl_pr": true,
+      "states_not_equal_county_sum": 0,
+      "counties_not_equal_tract_sum": 1,
+      "counties_with_tracts": 3222
+    },
+    "B03002": {
+      "variable": "B03002_001",
+      "us_equals_states_excl_pr": true,
+      "states_not_equal_county_sum": 0,
+      "counties_not_equal_tract_sum": 1,
+      "counties_with_tracts": 3222
+    },
+    "B15003": {
+      "variable": "B15003_001",
+      "us_equals_states_excl_pr": true,
+      "states_not_equal_county_sum": 0,
+      "counties_not_equal_tract_sum": 1,
+      "counties_with_tracts": 3222
+    },
+    "B17001": {
+      "variable": "B17001_001",
+      "us_equals_states_excl_pr": true,
+      "states_not_equal_county_sum": 0,
+      "counties_not_equal_tract_sum": 1,
+      "counties_with_tracts": 3222
+    },
+    "B23025": {
+      "variable": "B23025_001",
+      "us_equals_states_excl_pr": true,
+      "states_not_equal_county_sum": 0,
+      "counties_not_equal_tract_sum": 1,
+      "counties_with_tracts": 3222
+    },
+    "B25003": {
+      "variable": "B25003_001",
+      "us_equals_states_excl_pr": true,
+      "states_not_equal_county_sum": 0,
+      "counties_not_equal_tract_sum": 1,
+      "counties_with_tracts": 3222
+    },
+    "B25070": {
+      "variable": "B25070_001",
+      "us_equals_states_excl_pr": true,
+      "states_not_equal_county_sum": 0,
+      "counties_not_equal_tract_sum": 1,
+      "counties_with_tracts": 3222
+    },
+    "B27001": {
+      "variable": "B27001_001",
+      "us_equals_states_excl_pr": true,
+      "states_not_equal_county_sum": 0,
+      "counties_not_equal_tract_sum": 1,
+      "counties_with_tracts": 3222
+    }
+  },
+  "precaptured_external_control": {
+    "source": "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B01003&g=0100000US",
+    "retrieved_utc": "2026-12-22T23:59Z (pre-build probe)",
+    "control": {
+      "B01003_001E": "334922499",
+      "B01003_001M": "-555555555",
+      "B01003_001MA": "*****"
+    },
+    "db": {
+      "estimate": 334922499.0,
+      "moe_code": "-555555555"
+    },
+    "match": true
+  }
+}
